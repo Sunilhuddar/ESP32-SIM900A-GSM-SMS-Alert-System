@@ -57,5 +57,5 @@ Test with a short button press and confirm receipt on the phone.
 Repeated SMS messages may incur charges. The current firmware
 does not implement debouncing, rate limits, delivery confirmation,
 retry handling or non-blocking operation.
-The demonstration shows an SMS arriving; reliability, transmission
+Reliability, transmission
 latency and current consumption have not been independently measured.
