@@ -1,0 +1,61 @@
+ESP32-BASED GSM SMS ALERT SYSTEM
+================================
+
+CONTROLLER      : ESP32 DevKit V1
+CELLULAR MODEM  : SIM900A
+COMMUNICATION   : Hardware UART, 38400 baud, SERIAL_8N1
+INPUT           : Active-low momentary push button
+OUTPUT          : LED status indication and SMS notification
+DEVELOPMENT     : Arduino IDE, Embedded C/C++
+
+1. PIN CONNECTIONS
+------------------
+ESP32 GPIO16 (UART RX)  <- SIM900A UART TX
+ESP32 GPIO17 (UART TX)  -> SIM900A UART RX
+ESP32 GPIO4           -> Push button; other terminal to GND
+ESP32 GPIO2           -> Status LED (built-in where available)
+ESP32 GND             -> SIM900A signal GND
+
+Verify modem board UART voltage levels before connecting.
+Use the TTL UART interface, not RS-232 voltage-level signals.
+Use a suitable series resistor for an external LED.
+
+2. AT COMMAND SEQUENCE
+----------------------
+AT+CMGF=1                    Select SMS text mode
+AT+CMGS="<recipient>"        Set SMS recipient number
+Hello from Electronic Bee    Message body in the supplied sketch
+Ctrl+Z (0x1A)                Submit message
+
+The program prints available modem responses but does not parse
+them for success, failure, registration or delivery confirmation.
+
+3. FIRMWARE WORKING
+-------------------
+Serial monitor: 115200 baud; modem: 38400 baud, 8N1.
+The push button uses INPUT_PULLUP, so LOW means pressed.
+The routine selects text mode, sends the recipient and message,
+then toggles the LED ten times with 500 ms delays.
+The main loop waits 2000 ms before checking the button again.
+If the button remains held, another SMS attempt is made.
+Serial input/output also provides a manual modem debugging bridge.
+
+4. POWER AND CELLULAR NOTES
+--------------------------
+Use a regulated power supply specified for the actual SIM900A
+breakout board, with enough capacity for GSM transmission peaks.
+Do not power the modem through the ESP32's 3.3 V output.
+Connect common ground and verify logic-level compatibility.
+Use appropriate decoupling and keep supply wiring short.
+Insert a compatible active SIM card and check 2G network coverage.
+
+5. TESTING AND LIMITATIONS
+--------------------------
+Set the intended recipient number locally in the sketch.
+Validate baud rate and network registration with AT commands.
+Test with a short button press and confirm receipt on the phone.
+Repeated SMS messages may incur charges. The current firmware
+does not implement debouncing, rate limits, delivery confirmation,
+retry handling or non-blocking operation.
+The demonstration shows an SMS arriving; reliability, transmission
+latency and current consumption have not been independently measured.
