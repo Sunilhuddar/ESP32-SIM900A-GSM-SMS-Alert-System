@@ -8,7 +8,7 @@ The ESP32 communicates with the GSM module through its secondary hardware UART u
 
 ## Hardware Demonstration
 
-<!-- Paste the GitHub video attachment URL here on its own line. -->
+https://github.com/user-attachments/assets/a3638b65-cd9f-404a-a038-747904e998f9
 
 ## Key Features
 
