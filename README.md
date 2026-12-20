@@ -52,6 +52,17 @@ flowchart LR
 5. The LED blinks during the transmission window, and module responses are printed to the serial monitor.
 6. The loop requests another SMS if the button remains held after the routine finishes.
 
+### Communication Protocol
+
+| Parameter | Value |
+|---|---|
+| Interface | Hardware UART (Serial2) |
+| Baud rate | 38400 |
+| Frame configuration | 8N1 |
+| ESP32 UART RX / TX | GPIO16 / GPIO17 |
+| SMS operating mode | Text mode |
+| SMS submission | AT+CMGS followed by Ctrl+Z (0x1A) |
+
 ## Firmware and Documentation
 
 | Resource | Link |
@@ -76,17 +87,22 @@ README.md
 
 ### Hardware Prototype
 
-<img src="Images/Hardware-Prototype.webp" alt="ESP32 and SIM900A GSM SMS alert system" width="50%">
+<p align="center">
+  <img src="Images/Hardware-Prototype.webp" alt="ESP32 and SIM900A GSM SMS alert system" width="50%">
+</p>
 
 ## Development and Setup
 
-- Arduino IDE with ESP32 board support.
-- Embedded C/C++ and hardware UART.
-- GPIO input and output control.
-- AT command-based GSM communication.
-- Serial debugging and hardware integration.
+1. Install Arduino IDE and the ESP32 board support package.
+2. Follow the [pin connections and electrical precautions](Documentation/System-Documentation.txt).
+3. Use a suitable regulated power supply for the modem, verify UART logic levels and connect common ground.
+4. Insert an active SIM card with compatible 2G GSM SMS service.
+5. Replace the placeholder phone number locally, then upload the firmware to the ESP32.
+6. Open the serial monitor at 115200 baud and test with a short button press.
 
-Replace the placeholder phone number locally before uploading the firmware. Do not publish personal phone numbers. Check the GSM board voltage requirements and use a suitable regulated supply capable of supporting its transmission current peaks. Verify UART logic-level compatibility, cross TX/RX and connect common ground.
+**Technologies:** Embedded C/C++, ESP32, hardware UART, GPIO, GSM, AT commands and serial debugging.
+
+Do not publish personal phone numbers. Verify successful SMS receipt on the destination phone.
 
 ## Project Scope
 
