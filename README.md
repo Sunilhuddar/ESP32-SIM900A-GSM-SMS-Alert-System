@@ -6,6 +6,10 @@ An embedded SMS alert prototype built using an **ESP32 DevKit V1** and **SIM900A
 
 The ESP32 communicates with the GSM module through its secondary hardware UART using AT commands. This approach demonstrates cellular communication without relying on a Wi-Fi connection or internet-based messaging platform.
 
+## Hardware Demonstration
+
+<!-- Paste the GitHub video attachment URL here on its own line. -->
+
 ## Key Features
 
 - Button-triggered SMS transmission using the SIM900A GSM module.
